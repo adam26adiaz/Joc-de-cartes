@@ -23,7 +23,7 @@ El MVP (Sprints 0 a 5) incluye:
 - **Colecciones y álbum:** cartas organizadas por colección, con las no conseguidas en silueta y contador de progreso.
 - **Sobres y tienda:** un tipo de sobre por colección, comprados con monedas y abiertos con probabilidades por rareza.
 - **Mazos:** crear, editar y validar mazos, y elegir un mazo activo.
-- **Partidas por turnos asíncronas:** un jugador crea la partida y otro se une o es retado. Cada uno juega su turno cuando puede y el servidor guarda el estado en MySQL. El cliente consulta el estado cada pocos segundos.
+- **Partidas por turnos en tiempo real:** un jugador crea la partida y otro se une o es retado. Ambos jugadores permanecen conectados durante la partida y disponen de 30 segundos para completar cada turno. Si un jugador supera ese tiempo, pierde por abandono y su oponente gana. El servidor guarda el estado en MySQL y el cliente consulta el estado cada pocos segundos.
 - **Buffs:** al inicio de cada ronda aparecen 3 buffs y el jugador elige 1 antes de actuar.
 - **Reglas en el juego:** pantalla "Reglas" que muestra el documento `docs/reglas.md`.
 
@@ -42,7 +42,7 @@ El MVP (Sprints 0 a 5) incluye:
 
 Quedan en el backlog, sin sprint asignado:
 
-- Matchmaking y partidas en tiempo real (WebSockets).
+- Matchmaking automático y comunicación mediante WebSockets.
 - Ranking de jugadores.
 - Juego contra IA.
 - Intercambio de cartas entre jugadores.
@@ -54,6 +54,6 @@ Quedan en el backlog, sin sprint asignado:
 ## Decisiones de alcance
 
 - Las **reglas del juego se pueden consultar dentro del propio juego**: se escriben una sola vez en `docs/reglas.md`, el servidor las sirve con `GET /rules` y el cliente las muestra en la pantalla "Reglas" (desde el menú principal) y con el botón "?" del tablero durante la partida. Por eso se redactan en texto plano o Markdown sencillo, con secciones cortas.
-- Las partidas son **asíncronas**: no se usan WebSockets en el MVP.
+- Las partidas son **por turnos en tiempo real**, con un límite de 30 segundos por turno. No se usan WebSockets en el MVP.
 - No hay matchmaking automático: se juega creando una partida, uniéndose a una abierta o retando a un jugador por su nombre de usuario.
 - Si hay poco tiempo, se recortan primero las métricas del panel de administración y las estadísticas del jugador. Lo último que se toca son los sobres, las monedas, el álbum, los buffs y las partidas por turnos.
