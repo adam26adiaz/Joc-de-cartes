@@ -80,6 +80,10 @@ El flujo básico de las cartas es:
 
 **Mazo → Cartas disponibles → Cartas en juego → Combate**
 
+Cada jugador dispone de un máximo de 30 segundos para completar su turno.
+Cuando un jugador finaliza su turno, comienza el turno del rival y se reinicia el temporizador a 30 segundos.
+Si un jugador no completa su turno dentro del tiempo establecido, pierde automáticamente por abandono y su oponente gana la partida.
+
 ---
 
 ## 6. Combate
@@ -112,14 +116,9 @@ Los puntos de vida del jugador disminuyen cuando recibe daño durante la partida
 
 ## 8. Victoria y derrota
 
-Un jugador gana la partida cuando los puntos de vida del jugador rival llegan a **0**.
-
-Por tanto:
-
-- **Victoria:** los PV del rival llegan a 0.
-- **Derrota:** los propios PV llegan a 0.
-- La partida termina cuando se cumple una de estas condiciones.
-
-El resultado de la partida deberá quedar registrado para poder consultarlo posteriormente.
+- **Victoria:** cuando la vida del rival llega a 0 o el rival pierde por abandono.
+- **Derrota:** cuando tu vida llega a 0 o no completas tu turno en 30 segundos.
+- **Abandono:** cuando un jugador supera el tiempo máximo de 30 segundos de su turno.
+- El servidor registra el resultado de la partida.
 
 ---
