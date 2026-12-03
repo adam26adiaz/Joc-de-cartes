@@ -19,7 +19,7 @@ Documento técnico para el equipo. Define cómo funciona una partida por turnos 
 | --- | --- |
 | Estados de partida | `esperando`, `en_curso`, `terminada`, `abandonada` |
 | Tiempo máximo por turno | 30 segundos |
-| Partidas simultáneas por jugador | máximo 5 |
+| Partidas simultáneas por jugador | máximo 1 |
 | Consulta del estado desde el cliente | cada pocos segundos (sin WebSockets) |
 | Estado de la partida | JSON guardado en MySQL |
 | Información oculta al rival | la mano y el mazo |
