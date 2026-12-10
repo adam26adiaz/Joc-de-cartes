@@ -1,0 +1,3308 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Juego de cartas API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/register": {
+      "post": {
+        "tags": [
+          "Cuentas"
+        ],
+        "summary": "Registrar un usuario",
+        "description": "Crea la cuenta con la contraseña cifrada y las monedas iniciales (200).\nError 409 si el nombre de usuario ya existe. *(Pendiente de implementar)*",
+        "operationId": "register_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredencialesEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "Cuentas"
+        ],
+        "summary": "Iniciar sesión",
+        "description": "Devuelve un token JWT para usar en el resto de endpoints.\nError 401 si las credenciales son incorrectas. *(Pendiente de implementar)*",
+        "operationId": "login_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredencialesEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "tags": [
+          "Cuentas"
+        ],
+        "summary": "Ver mi perfil",
+        "description": "Nivel, XP y monedas del jugador que ha iniciado sesión. *(Pendiente de implementar)*",
+        "operationId": "profile_profile_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerfilSalida"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/collections": {
+      "get": {
+        "tags": [
+          "Colecciones y álbum"
+        ],
+        "summary": "Listar colecciones",
+        "description": "Todas las colecciones disponibles. *(Pendiente de implementar)*",
+        "operationId": "list_collections_collections_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ColeccionSalida"
+                  },
+                  "type": "array",
+                  "title": "Response List Collections Collections Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/collections/{collection_id}/cards": {
+      "get": {
+        "tags": [
+          "Colecciones y álbum"
+        ],
+        "summary": "Cartas de una colección",
+        "description": "Catálogo completo de la colección, con `image_path` para que el cliente descargue la imagen.\n*(Pendiente de implementar)*",
+        "operationId": "collection_cards_collections__collection_id__cards_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "collection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Collection Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CartaSalida"
+                  },
+                  "title": "Response Collection Cards Collections  Collection Id  Cards Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/album/{collection_id}": {
+      "get": {
+        "tags": [
+          "Colecciones y álbum"
+        ],
+        "summary": "Álbum del jugador en una colección",
+        "description": "Cartas obtenidas y faltantes de la colección, y contador de progreso (por ejemplo 12/30).\n*(Pendiente de implementar)*",
+        "operationId": "album_album__collection_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "collection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Collection Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlbumSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shop": {
+      "get": {
+        "tags": [
+          "Sobres y tienda"
+        ],
+        "summary": "Sobres en venta",
+        "description": "Sobres disponibles, agrupables por colección. *(Pendiente de implementar)*",
+        "operationId": "shop_shop_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SobreTiendaSalida"
+                  },
+                  "type": "array",
+                  "title": "Response Shop Shop Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/shop/buy": {
+      "post": {
+        "tags": [
+          "Sobres y tienda"
+        ],
+        "summary": "Comprar sobres con monedas",
+        "description": "Resta las monedas y añade el sobre a *Mis sobres*, todo en una transacción.\nError 400 si no hay monedas suficientes. *(Pendiente de implementar)*",
+        "operationId": "buy_shop_buy_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompraEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompraSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/my-packs": {
+      "get": {
+        "tags": [
+          "Sobres y tienda"
+        ],
+        "summary": "Mis sobres sin abrir",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "my_packs_my_packs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MiSobreSalida"
+                  },
+                  "type": "array",
+                  "title": "Response My Packs My Packs Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/packs/{pack_id}/open": {
+      "post": {
+        "tags": [
+          "Sobres y tienda"
+        ],
+        "summary": "Abrir un sobre",
+        "description": "Elige las cartas según las probabilidades, las añade a la colección del jugador y marca\ncuáles son nuevas. Todo en una transacción. *(Pendiente de implementar)*",
+        "operationId": "open_pack_packs__pack_id__open_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pack_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pack Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AperturaSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decks": {
+      "get": {
+        "tags": [
+          "Mazos"
+        ],
+        "summary": "Mis mazos",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "list_decks_decks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MazoSalida"
+                  },
+                  "type": "array",
+                  "title": "Response List Decks Decks Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Mazos"
+        ],
+        "summary": "Crear un mazo",
+        "description": "Solo se pueden usar cartas que el jugador tiene. *(Pendiente de implementar)*",
+        "operationId": "create_deck_decks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MazoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MazoSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/decks/{deck_id}": {
+      "get": {
+        "tags": [
+          "Mazos"
+        ],
+        "summary": "Ver un mazo",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "get_deck_decks__deck_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MazoSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Mazos"
+        ],
+        "summary": "Editar un mazo",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "update_deck_decks__deck_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MazoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MazoSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Mazos"
+        ],
+        "summary": "Borrar un mazo",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "delete_deck_decks__deck_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decks/{deck_id}/activate": {
+      "post": {
+        "tags": [
+          "Mazos"
+        ],
+        "summary": "Elegir como mazo activo",
+        "description": "Error 400 si el mazo no es válido (con el motivo en `errors`).\n*(Pendiente de implementar)*",
+        "operationId": "activate_deck_decks__deck_id__activate_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MazoSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matches": {
+      "get": {
+        "tags": [
+          "Partidas"
+        ],
+        "summary": "Mis partidas",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "my_matches_matches_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PartidaResumenSalida"
+                  },
+                  "type": "array",
+                  "title": "Response My Matches Matches Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Partidas"
+        ],
+        "summary": "Crear una partida",
+        "description": "Usa el mazo activo del jugador. Error 400 si no hay mazo activo válido.\n*(Pendiente de implementar)*",
+        "operationId": "create_match_matches_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NuevaPartidaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartidaResumenSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/matches/open": {
+      "get": {
+        "tags": [
+          "Partidas"
+        ],
+        "summary": "Partidas abiertas para unirse",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "open_matches_matches_open_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PartidaResumenSalida"
+                  },
+                  "type": "array",
+                  "title": "Response Open Matches Matches Open Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/matches/{match_id}": {
+      "get": {
+        "tags": [
+          "Partidas"
+        ],
+        "summary": "Estado de una partida",
+        "description": "El cliente lo consulta cada pocos segundos. La mano del rival no se envía.\n*(Pendiente de implementar)*",
+        "operationId": "get_match_matches__match_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartidaEstadoSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matches/{match_id}/join": {
+      "post": {
+        "tags": [
+          "Partidas"
+        ],
+        "summary": "Unirse a una partida",
+        "description": "Al unirse el segundo jugador, el servidor inicializa el motor. *(Pendiente de implementar)*",
+        "operationId": "join_match_matches__match_id__join_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartidaResumenSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matches/{match_id}/action": {
+      "post": {
+        "tags": [
+          "Partidas"
+        ],
+        "summary": "Jugar una acción",
+        "description": "El motor valida la acción y guarda el estado. Error 400 si es ilegal y 403 si no es tu turno.\n*(Pendiente de implementar)*",
+        "operationId": "play_action_matches__match_id__action_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccionEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartidaEstadoSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matches/{match_id}/buff": {
+      "post": {
+        "tags": [
+          "Partidas"
+        ],
+        "summary": "Elegir un buff",
+        "description": "Elige 1 de los 3 buffs pendientes al inicio de la ronda. *(Pendiente de implementar)*",
+        "operationId": "choose_buff_matches__match_id__buff_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuffEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartidaEstadoSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/history": {
+      "get": {
+        "tags": [
+          "Jugador"
+        ],
+        "summary": "Historial de partidas",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "history_history_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HistorialSalida"
+                  },
+                  "type": "array",
+                  "title": "Response History History Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": [
+          "Jugador"
+        ],
+        "summary": "Estadísticas del jugador",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "stats_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadisticasSalida"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/rules": {
+      "get": {
+        "tags": [
+          "Jugador"
+        ],
+        "summary": "Reglas del juego",
+        "description": "Sirve el documento de reglas de `docs/` para mostrarlo en el juego.\n*(Pendiente de implementar)*",
+        "operationId": "rules_rules_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReglasSalida"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/collections": {
+      "get": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Listar colecciones",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "admin_list_collections_admin_collections_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ColeccionAdminSalida"
+                  },
+                  "type": "array",
+                  "title": "Response Admin List Collections Admin Collections Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Crear colección",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "admin_create_collection_admin_collections_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColeccionEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColeccionAdminSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/collections/{collection_id}": {
+      "put": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Editar colección",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "admin_update_collection_admin_collections__collection_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "collection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Collection Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColeccionEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColeccionAdminSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Borrar colección",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "admin_delete_collection_admin_collections__collection_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "collection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Collection Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/cards": {
+      "get": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Listar cartas",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "admin_list_cards_admin_cards_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CartaAdminSalida"
+                  },
+                  "type": "array",
+                  "title": "Response Admin List Cards Admin Cards Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Dar de alta una carta",
+        "description": "Valida los rangos de PV, ataque y defensa. La subida de la imagen se añadirá en la tarea 28.\n*(Pendiente de implementar)*",
+        "operationId": "admin_create_card_admin_cards_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartaEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartaAdminSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/cards/{card_id}": {
+      "put": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Editar una carta",
+        "description": "Guarda el histórico de cambios de estadísticas. *(Pendiente de implementar)*",
+        "operationId": "admin_update_card_admin_cards__card_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartaEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartaAdminSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Dar de baja una carta",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "admin_delete_card_admin_cards__card_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/balance": {
+      "get": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Balance de cartas",
+        "description": "% de uso y de victoria de cada carta. *(Pendiente de implementar)*",
+        "operationId": "admin_balance_admin_balance_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BalanceCartaSalida"
+                  },
+                  "type": "array",
+                  "title": "Response Admin Balance Admin Balance Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/metrics": {
+      "get": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Métricas de usuarios",
+        "description": "*(Pendiente de implementar)*",
+        "operationId": "admin_metrics_admin_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricasSalida"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "tags": [
+          "Panel admin"
+        ],
+        "summary": "Listar usuarios",
+        "description": "Con búsqueda opcional por nombre de usuario. *(Pendiente de implementar)*",
+        "operationId": "admin_users_admin_users_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsuarioAdminSalida"
+                  },
+                  "title": "Response Admin Users Admin Users Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/give-coins": {
+      "post": {
+        "tags": [
+          "Desarrollo"
+        ],
+        "summary": "Dar monedas (solo desarrollo)",
+        "description": "Solo disponible en modo debug (tarea 8). *(Pendiente de implementar)*",
+        "operationId": "give_coins_dev_give_coins_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MonedasEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonedasSalida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccionEntrada": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "play_card",
+              "attack",
+              "end_turn"
+            ],
+            "title": "Action"
+          },
+          "card_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Id",
+            "description": "Carta que se juega o con la que se ataca",
+            "examples": [
+              10
+            ]
+          },
+          "target_card_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Card Id",
+            "description": "Carta rival atacada. Vacío = atacar al jugador (solo si el rival no tiene cartas en juego)",
+            "examples": [
+              22
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "AccionEntrada"
+      },
+      "AlbumSalida": {
+        "properties": {
+          "collection": {
+            "$ref": "#/components/schemas/ColeccionSalida"
+          },
+          "owned_count": {
+            "type": "integer",
+            "title": "Owned Count",
+            "examples": [
+              12
+            ]
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CartaAlbumSalida"
+            },
+            "type": "array",
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "collection",
+          "owned_count",
+          "cards"
+        ],
+        "title": "AlbumSalida"
+      },
+      "AperturaSalida": {
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CartaAbiertaSalida"
+            },
+            "type": "array",
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cards"
+        ],
+        "title": "AperturaSalida"
+      },
+      "BalanceCartaSalida": {
+        "properties": {
+          "card_id": {
+            "type": "integer",
+            "title": "Card Id",
+            "examples": [
+              10
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragón de Fuego"
+            ]
+          },
+          "usage_pct": {
+            "type": "number",
+            "title": "Usage Pct",
+            "description": "% de partidas en las que se usa",
+            "examples": [
+              35.5
+            ]
+          },
+          "win_pct": {
+            "type": "number",
+            "title": "Win Pct",
+            "description": "% de victorias cuando se usa",
+            "examples": [
+              52.1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_id",
+          "name",
+          "usage_pct",
+          "win_pct"
+        ],
+        "title": "BalanceCartaSalida"
+      },
+      "BuffEntrada": {
+        "properties": {
+          "buff_id": {
+            "type": "integer",
+            "title": "Buff Id",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "buff_id"
+        ],
+        "title": "BuffEntrada"
+      },
+      "BuffOpcion": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Fuerza"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "examples": [
+              "+5 de ataque a una carta en juego"
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "title": "Rarity",
+            "examples": [
+              "comun"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "rarity"
+        ],
+        "title": "BuffOpcion"
+      },
+      "CartaAbiertaSalida": {
+        "properties": {
+          "card_id": {
+            "type": "integer",
+            "title": "Card Id",
+            "examples": [
+              10
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragón de Fuego"
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "comun",
+              "rara",
+              "epica"
+            ],
+            "title": "Rarity",
+            "default": "rara"
+          },
+          "image_path": {
+            "type": "string",
+            "title": "Image Path",
+            "examples": [
+              "dragon-de-fuego.png"
+            ]
+          },
+          "is_new": {
+            "type": "boolean",
+            "title": "Is New",
+            "description": "True si el jugador no la tenía; False si es repetida"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_id",
+          "name",
+          "image_path",
+          "is_new"
+        ],
+        "title": "CartaAbiertaSalida"
+      },
+      "CartaAdminSalida": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragón de Fuego"
+            ]
+          },
+          "collection_id": {
+            "type": "integer",
+            "title": "Collection Id",
+            "examples": [
+              1
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "comun",
+              "rara",
+              "epica"
+            ],
+            "title": "Rarity",
+            "default": "rara"
+          },
+          "hp": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Hp",
+            "examples": [
+              100
+            ]
+          },
+          "attack": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Attack",
+            "examples": [
+              30
+            ]
+          },
+          "defense": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Defense",
+            "examples": [
+              10
+            ]
+          },
+          "ability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ability",
+            "examples": [
+              "pendiente de definir"
+            ]
+          },
+          "image_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Path",
+            "examples": [
+              "dragon-de-fuego.png"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              10
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "collection_id",
+          "hp",
+          "attack",
+          "defense",
+          "id"
+        ],
+        "title": "CartaAdminSalida"
+      },
+      "CartaAlbumSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              10
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragón de Fuego"
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "comun",
+              "rara",
+              "epica"
+            ],
+            "title": "Rarity",
+            "default": "rara"
+          },
+          "hp": {
+            "type": "integer",
+            "title": "Hp",
+            "description": "Puntos de vida (PV)",
+            "examples": [
+              100
+            ]
+          },
+          "attack": {
+            "type": "integer",
+            "title": "Attack",
+            "examples": [
+              30
+            ]
+          },
+          "defense": {
+            "type": "integer",
+            "title": "Defense",
+            "examples": [
+              10
+            ]
+          },
+          "ability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ability",
+            "examples": [
+              "pendiente de definir"
+            ]
+          },
+          "image_path": {
+            "type": "string",
+            "title": "Image Path",
+            "examples": [
+              "dragon-de-fuego.png"
+            ]
+          },
+          "collection_id": {
+            "type": "integer",
+            "title": "Collection Id",
+            "examples": [
+              1
+            ]
+          },
+          "owned": {
+            "type": "boolean",
+            "title": "Owned",
+            "description": "False: se muestra en silueta en el álbum"
+          },
+          "copies": {
+            "type": "integer",
+            "title": "Copies",
+            "description": "Copias que tiene el jugador",
+            "examples": [
+              2
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "hp",
+          "attack",
+          "defense",
+          "image_path",
+          "collection_id",
+          "owned",
+          "copies"
+        ],
+        "title": "CartaAlbumSalida"
+      },
+      "CartaEnJuego": {
+        "properties": {
+          "card_id": {
+            "type": "integer",
+            "title": "Card Id",
+            "examples": [
+              10
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragón de Fuego"
+            ]
+          },
+          "hp": {
+            "type": "integer",
+            "title": "Hp",
+            "description": "PV actuales de la carta",
+            "examples": [
+              100
+            ]
+          },
+          "attack": {
+            "type": "integer",
+            "title": "Attack",
+            "examples": [
+              30
+            ]
+          },
+          "defense": {
+            "type": "integer",
+            "title": "Defense",
+            "examples": [
+              10
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_id",
+          "name",
+          "hp",
+          "attack",
+          "defense"
+        ],
+        "title": "CartaEnJuego"
+      },
+      "CartaEntrada": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragón de Fuego"
+            ]
+          },
+          "collection_id": {
+            "type": "integer",
+            "title": "Collection Id",
+            "examples": [
+              1
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "comun",
+              "rara",
+              "epica"
+            ],
+            "title": "Rarity",
+            "default": "rara"
+          },
+          "hp": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Hp",
+            "examples": [
+              100
+            ]
+          },
+          "attack": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Attack",
+            "examples": [
+              30
+            ]
+          },
+          "defense": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Defense",
+            "examples": [
+              10
+            ]
+          },
+          "ability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ability",
+            "examples": [
+              "pendiente de definir"
+            ]
+          },
+          "image_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Path",
+            "examples": [
+              "dragon-de-fuego.png"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "collection_id",
+          "hp",
+          "attack",
+          "defense"
+        ],
+        "title": "CartaEntrada"
+      },
+      "CartaSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              10
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragón de Fuego"
+            ]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "comun",
+              "rara",
+              "epica"
+            ],
+            "title": "Rarity",
+            "default": "rara"
+          },
+          "hp": {
+            "type": "integer",
+            "title": "Hp",
+            "description": "Puntos de vida (PV)",
+            "examples": [
+              100
+            ]
+          },
+          "attack": {
+            "type": "integer",
+            "title": "Attack",
+            "examples": [
+              30
+            ]
+          },
+          "defense": {
+            "type": "integer",
+            "title": "Defense",
+            "examples": [
+              10
+            ]
+          },
+          "ability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ability",
+            "examples": [
+              "pendiente de definir"
+            ]
+          },
+          "image_path": {
+            "type": "string",
+            "title": "Image Path",
+            "examples": [
+              "dragon-de-fuego.png"
+            ]
+          },
+          "collection_id": {
+            "type": "integer",
+            "title": "Collection Id",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "hp",
+          "attack",
+          "defense",
+          "image_path",
+          "collection_id"
+        ],
+        "title": "CartaSalida"
+      },
+      "ColeccionAdminSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragones"
+            ]
+          },
+          "total_cards": {
+            "type": "integer",
+            "title": "Total Cards",
+            "examples": [
+              30
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "total_cards"
+        ],
+        "title": "ColeccionAdminSalida"
+      },
+      "ColeccionEntrada": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragones"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ColeccionEntrada"
+      },
+      "ColeccionSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Dragones"
+            ]
+          },
+          "total_cards": {
+            "type": "integer",
+            "title": "Total Cards",
+            "examples": [
+              30
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "total_cards"
+        ],
+        "title": "ColeccionSalida"
+      },
+      "CompraEntrada": {
+        "properties": {
+          "pack_type_id": {
+            "type": "integer",
+            "title": "Pack Type Id",
+            "examples": [
+              1
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Quantity",
+            "default": 1,
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "pack_type_id"
+        ],
+        "title": "CompraEntrada"
+      },
+      "CompraSalida": {
+        "properties": {
+          "pack_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Pack Ids",
+            "examples": [
+              [
+                55
+              ]
+            ]
+          },
+          "coins_left": {
+            "type": "integer",
+            "title": "Coins Left",
+            "examples": [
+              250
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "pack_ids",
+          "coins_left"
+        ],
+        "title": "CompraSalida"
+      },
+      "CredencialesEntrada": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "examples": [
+              "ainhoa"
+            ]
+          },
+          "password": {
+            "type": "string",
+            "title": "Password",
+            "examples": [
+              "contraseña-segura"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "CredencialesEntrada"
+      },
+      "EstadisticasSalida": {
+        "properties": {
+          "games": {
+            "type": "integer",
+            "title": "Games",
+            "examples": [
+              10
+            ]
+          },
+          "wins": {
+            "type": "integer",
+            "title": "Wins",
+            "examples": [
+              6
+            ]
+          },
+          "losses": {
+            "type": "integer",
+            "title": "Losses",
+            "examples": [
+              4
+            ]
+          },
+          "win_rate": {
+            "type": "number",
+            "title": "Win Rate",
+            "description": "Porcentaje de victorias",
+            "examples": [
+              60.0
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "games",
+          "wins",
+          "losses",
+          "win_rate"
+        ],
+        "title": "EstadisticasSalida"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HistorialSalida": {
+        "properties": {
+          "match_id": {
+            "type": "integer",
+            "title": "Match Id",
+            "examples": [
+              7
+            ]
+          },
+          "opponent": {
+            "type": "string",
+            "title": "Opponent",
+            "examples": [
+              "iker"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "title": "Result",
+            "description": "victoria o derrota",
+            "examples": [
+              "victoria"
+            ]
+          },
+          "coins": {
+            "type": "integer",
+            "title": "Coins",
+            "examples": [
+              50
+            ]
+          },
+          "xp": {
+            "type": "integer",
+            "title": "Xp",
+            "examples": [
+              30
+            ]
+          },
+          "date": {
+            "type": "string",
+            "title": "Date",
+            "examples": [
+              "2026-12-20"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "match_id",
+          "opponent",
+          "result",
+          "coins",
+          "xp",
+          "date"
+        ],
+        "title": "HistorialSalida"
+      },
+      "JugadorPropioEstado": {
+        "properties": {
+          "hp": {
+            "type": "integer",
+            "title": "Hp",
+            "examples": [
+              100
+            ]
+          },
+          "hand": {
+            "items": {
+              "$ref": "#/components/schemas/CartaEnJuego"
+            },
+            "type": "array",
+            "title": "Hand"
+          },
+          "field": {
+            "items": {
+              "$ref": "#/components/schemas/CartaEnJuego"
+            },
+            "type": "array",
+            "title": "Field"
+          },
+          "deck_count": {
+            "type": "integer",
+            "title": "Deck Count",
+            "examples": [
+              6
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "hp",
+          "hand",
+          "field",
+          "deck_count"
+        ],
+        "title": "JugadorPropioEstado"
+      },
+      "MazoEntrada": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Mazo de fuego"
+            ]
+          },
+          "card_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Card Ids",
+            "description": "Ids de carta; una carta puede repetirse según docs/reglas.md",
+            "examples": [
+              [
+                10,
+                11,
+                12
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "card_ids"
+        ],
+        "title": "MazoEntrada"
+      },
+      "MazoSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Mazo de fuego"
+            ]
+          },
+          "card_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Card Ids",
+            "examples": [
+              [
+                10,
+                11,
+                12
+              ]
+            ]
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "is_valid": {
+            "type": "boolean",
+            "title": "Is Valid",
+            "description": "Cumple el número de cartas y las copias máximas"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors",
+            "default": [],
+            "examples": [
+              [
+                "El mazo debe tener 10 cartas"
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "card_ids",
+          "is_active",
+          "is_valid"
+        ],
+        "title": "MazoSalida"
+      },
+      "MetricasSalida": {
+        "properties": {
+          "registered_users": {
+            "type": "integer",
+            "title": "Registered Users",
+            "examples": [
+              40
+            ]
+          },
+          "active_users": {
+            "type": "integer",
+            "title": "Active Users",
+            "examples": [
+              18
+            ]
+          },
+          "matches_per_day": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Matches Per Day",
+            "examples": [
+              {
+                "2026-12-20": 12
+              }
+            ]
+          },
+          "packs_opened": {
+            "type": "integer",
+            "title": "Packs Opened",
+            "examples": [
+              85
+            ]
+          },
+          "coins_in_circulation": {
+            "type": "integer",
+            "title": "Coins In Circulation",
+            "examples": [
+              12400
+            ]
+          },
+          "average_level": {
+            "type": "number",
+            "title": "Average Level",
+            "examples": [
+              3.4
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "registered_users",
+          "active_users",
+          "matches_per_day",
+          "packs_opened",
+          "coins_in_circulation",
+          "average_level"
+        ],
+        "title": "MetricasSalida"
+      },
+      "MiSobreSalida": {
+        "properties": {
+          "pack_id": {
+            "type": "integer",
+            "title": "Pack Id",
+            "examples": [
+              55
+            ]
+          },
+          "collection_name": {
+            "type": "string",
+            "title": "Collection Name",
+            "examples": [
+              "Dragones"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "pack_id",
+          "collection_name"
+        ],
+        "title": "MiSobreSalida"
+      },
+      "MonedasEntrada": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "examples": [
+              "ainhoa"
+            ]
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount",
+            "examples": [
+              500
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "amount"
+        ],
+        "title": "MonedasEntrada"
+      },
+      "MonedasSalida": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "examples": [
+              "ainhoa"
+            ]
+          },
+          "coins": {
+            "type": "integer",
+            "title": "Coins",
+            "examples": [
+              850
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "coins"
+        ],
+        "title": "MonedasSalida"
+      },
+      "NuevaPartidaEntrada": {
+        "properties": {
+          "opponent_username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opponent Username",
+            "description": "Si se indica, se reta a ese jugador. Si no, la partida queda abierta.",
+            "examples": [
+              "iker"
+            ]
+          }
+        },
+        "type": "object",
+        "title": "NuevaPartidaEntrada"
+      },
+      "PartidaEstadoSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              7
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "esperando",
+              "en_curso",
+              "terminada",
+              "abandonada"
+            ],
+            "title": "Status",
+            "default": "en_curso"
+          },
+          "your_turn": {
+            "type": "boolean",
+            "title": "Your Turn"
+          },
+          "round": {
+            "type": "integer",
+            "title": "Round",
+            "examples": [
+              3
+            ]
+          },
+          "you": {
+            "$ref": "#/components/schemas/JugadorPropioEstado"
+          },
+          "opponent": {
+            "$ref": "#/components/schemas/RivalEstado"
+          },
+          "pending_buffs": {
+            "items": {
+              "$ref": "#/components/schemas/BuffOpcion"
+            },
+            "type": "array",
+            "title": "Pending Buffs",
+            "description": "Si hay 3 buffs, hay que elegir 1 antes de actuar",
+            "default": []
+          },
+          "active_buffs": {
+            "items": {
+              "$ref": "#/components/schemas/BuffOpcion"
+            },
+            "type": "array",
+            "title": "Active Buffs",
+            "default": []
+          },
+          "winner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Winner",
+            "examples": [
+              "ainhoa"
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result",
+            "description": "Solo cuando la partida ha terminado",
+            "examples": [
+              {
+                "coins": 50,
+                "level_up": false,
+                "xp": 30
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "your_turn",
+          "round",
+          "you",
+          "opponent"
+        ],
+        "title": "PartidaEstadoSalida"
+      },
+      "PartidaResumenSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              7
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "esperando",
+              "en_curso",
+              "terminada",
+              "abandonada"
+            ],
+            "title": "Status",
+            "default": "en_curso"
+          },
+          "opponent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opponent",
+            "examples": [
+              "iker"
+            ]
+          },
+          "your_turn": {
+            "type": "boolean",
+            "title": "Your Turn",
+            "description": "True si te toca jugar (indicador de 'Mis partidas')"
+          },
+          "last_update": {
+            "type": "string",
+            "title": "Last Update",
+            "examples": [
+              "2026-12-20T18:30:00"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "your_turn",
+          "last_update"
+        ],
+        "title": "PartidaResumenSalida"
+      },
+      "PerfilSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "examples": [
+              "ainhoa"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "jugador o admin",
+            "examples": [
+              "jugador"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level",
+            "examples": [
+              3
+            ]
+          },
+          "xp": {
+            "type": "integer",
+            "title": "Xp",
+            "examples": [
+              120
+            ]
+          },
+          "xp_next_level": {
+            "type": "integer",
+            "title": "Xp Next Level",
+            "description": "XP necesaria para el siguiente nivel",
+            "examples": [
+              300
+            ]
+          },
+          "coins": {
+            "type": "integer",
+            "title": "Coins",
+            "examples": [
+              350
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "level",
+          "xp",
+          "xp_next_level",
+          "coins"
+        ],
+        "title": "PerfilSalida"
+      },
+      "ReglasSalida": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "Texto de docs/reglas.md para la pantalla 'Reglas'",
+            "examples": [
+              "Reglas del juego\n1. Objetivo de la partida..."
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "title": "ReglasSalida"
+      },
+      "RivalEstado": {
+        "properties": {
+          "hp": {
+            "type": "integer",
+            "title": "Hp",
+            "examples": [
+              100
+            ]
+          },
+          "hand_count": {
+            "type": "integer",
+            "title": "Hand Count",
+            "description": "Solo el número: la mano del rival está oculta",
+            "examples": [
+              4
+            ]
+          },
+          "field": {
+            "items": {
+              "$ref": "#/components/schemas/CartaEnJuego"
+            },
+            "type": "array",
+            "title": "Field"
+          },
+          "deck_count": {
+            "type": "integer",
+            "title": "Deck Count",
+            "examples": [
+              6
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "hp",
+          "hand_count",
+          "field",
+          "deck_count"
+        ],
+        "title": "RivalEstado"
+      },
+      "SobreTiendaSalida": {
+        "properties": {
+          "pack_type_id": {
+            "type": "integer",
+            "title": "Pack Type Id",
+            "examples": [
+              1
+            ]
+          },
+          "collection_id": {
+            "type": "integer",
+            "title": "Collection Id",
+            "examples": [
+              1
+            ]
+          },
+          "collection_name": {
+            "type": "string",
+            "title": "Collection Name",
+            "examples": [
+              "Dragones"
+            ]
+          },
+          "price": {
+            "type": "integer",
+            "title": "Price",
+            "examples": [
+              100
+            ]
+          },
+          "cards_per_pack": {
+            "type": "integer",
+            "title": "Cards Per Pack",
+            "examples": [
+              5
+            ]
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Probabilities",
+            "description": "Porcentaje por rareza. Suma siempre 100.",
+            "examples": [
+              {
+                "comun": 70,
+                "epica": 5,
+                "rara": 25
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "pack_type_id",
+          "collection_id",
+          "collection_name",
+          "price",
+          "cards_per_pack",
+          "probabilities"
+        ],
+        "title": "SobreTiendaSalida"
+      },
+      "TokenSalida": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token",
+            "examples": [
+              "eyJhbGciOi..."
+            ]
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token"
+        ],
+        "title": "TokenSalida"
+      },
+      "UsuarioAdminSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "examples": [
+              "ainhoa"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "examples": [
+              "jugador"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level",
+            "examples": [
+              3
+            ]
+          },
+          "coins": {
+            "type": "integer",
+            "title": "Coins",
+            "examples": [
+              350
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "level",
+          "coins"
+        ],
+        "title": "UsuarioAdminSalida"
+      },
+      "UsuarioSalida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "examples": [
+              "ainhoa"
+            ]
+          },
+          "coins": {
+            "type": "integer",
+            "title": "Coins",
+            "examples": [
+              200
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "coins"
+        ],
+        "title": "UsuarioSalida"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

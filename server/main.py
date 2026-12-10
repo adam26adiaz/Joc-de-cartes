@@ -1,9 +1,12 @@
+from server.routers import admin, colecciones, cuentas, desarrollo, jugador, mazos, partidas, sobres
 import pymysql
 from fastapi import FastAPI, HTTPException
 
 from server.db import get_connection
 
 app = FastAPI(title="Juego de cartas API")
+for modulo in (cuentas, colecciones, sobres, mazos, partidas, jugador, admin, desarrollo):
+    app.include_router(modulo.router)
 
 @app.get("/health")
 def health():
