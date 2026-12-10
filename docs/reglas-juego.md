@@ -35,6 +35,8 @@ Durante el desarrollo inicial se utilizará un número reducido de cartas para f
 
 Cada jugador tendrá un **mazo de 10 cartas**.
 
+Cada mazo podrá contener un máximo de **3 copias de una misma carta**.
+
 El mazo se seleccionará antes de comenzar la partida.
 
 Las cartas se gestionan en diferentes estados: **mazo, cartas disponibles y cartas en juego**.
